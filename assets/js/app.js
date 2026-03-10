@@ -15,3 +15,32 @@
 // 6. Inden vi kan visualisere data skal vi lige sørge for at vise data fra samme kraftMÅLER! Data kommer ikke til at give mening hvis vi sammenblander data fra alle sekls målere. Vi vil f.eks. kun vise data fra kraftmåler 1 (F1) - se på billede fra step 4. Hvis vi skulle hardcode ville vi altså have [-6966, -7394, -7423, -7481, -7251.....]. Anvend f.eks modulus-operator til det (https://www.youtube.com/watch?v=qUQM32MVFdw). Gem dette i force1Values
 
 // 7. Til sidst skal vi anvende force1Values til at vise i grafen med plotly
+
+
+let finalData = [];
+
+fetch("./assets/js/leftForceData.json")
+    .then(res => res.json())
+    .then(data => {
+        console.log(data)
+        data.data.forEach(item => finalData = [...finalData, ...item.values])
+        finalData = finalData.filter((_, index) => index % 6 == 0)
+
+
+        Plotly.newPlot("result", /* JSON object */ {
+            "data": [{ "y": finalData }]
+        })
+        console.log('finalData:', finalData)
+    })
+    .catch(err => console.log(err))
+
+
+// TESTER = document.getElementById('result');
+// Plotly.newPlot(TESTER, [
+// {
+//     x: [1, 4, 9, 16, 25],
+//     y: [1, 2, 4, 8, 16]
+// }
+// ], {
+//     margin: { t: 0 }
+// });
